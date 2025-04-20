@@ -3,13 +3,71 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./assets/fonts/Inter/inter.css">
   <link rel="stylesheet" href="./css/normalize.css">
   <link rel="stylesheet" href="./css/reset.css">
   <link rel="stylesheet" href="./css/common-styles.css">
   <link rel="stylesheet" href="./css/portfolio-style.css">
+  <script src="./scripts/navbar.js" defer></script>
   <title>Portfolio</title>
 </head>
 <body>
-  
+  <header>
+    <div class="navbar">
+      <div class="logo">
+        <h1 class="first">V</h1>
+        <h1 class="second">A</h1>
+      </div>
+      <nav>
+        <a href="./about.html" class="about">about</a>
+        <a href="./portfolio.html" class="portfolio">portfolio</a>
+        <a href="./extras.html" class="extras">extras</a>
+      </nav>
+      <button id="menuBtn" type="button">
+        <svg
+          class="svg-icon"
+          width="24"
+          height="24"
+          fill="none"
+          viewBox="0 0 24 24"
+        >
+          <path
+            class="line-one"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.5"
+            d="M4.75 5.75H19.25"
+          ></path>
+          <path
+            class="line-two"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.5"
+            d="M4.75 18.25H19.25"
+          ></path>
+          <path
+            class="line-three"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.5"
+            d="M4.75 12H19.25"
+          ></path>
+        </svg>
+      </button>
+    </div>
+    <nav class="menu" data-enabled="false">
+      <a href="./about.html" class="about">about</a>
+      <a href="./portfolio.html" class="portfolio">portfolio</a>
+      <a href="./extras.html" class="extras">extras</a>
+    </nav>
+  </header>
+
+  <div id="content">
+
+  </div>
+
 </body>
 </html>

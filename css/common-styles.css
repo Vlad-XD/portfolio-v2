@@ -1,0 +1,132 @@
+:root {
+  --main-bg-color: white;
+  --main-font-color: black;
+  --main-accent-color: rgba(0, 0, 0, 0.25);
+  --logo-font-size: 2rem;
+  --nav-links-font-size: 1.5rem;
+  --nav-hamburger-menu-font-size: 2.25rem;
+  --extra-bold-weight: 800;
+}
+
+html {
+  height: 100%;
+  background-color: var(--main-bg-color);
+  color: var(--main-font-color);
+}
+
+body {
+  min-height: 100%;
+}
+
+/* Font setup */
+:root { font-family: "InterDisplay", sans-serif; }
+@supports (font-variation-settings: normal) {
+  :root { font-family: "InterVariable", sans-serif; font-optical-sizing: auto; }
+} 
+
+/* --------------------------------------------------------------------------  */
+
+/* Common styles related to supporting pages (about, portfolio, extras) */
+
+/* ---------- Header styles ---------- */
+header {
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-content: stretch;
+  align-items: center;
+}
+
+div.navbar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  border-bottom: 0.15rem solid var(--main-accent-color);
+}
+
+div.navbar nav {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  font-size: var(--nav-links-font-size);
+  font-weight: var(--extra-bold-weight);
+  gap: 1rem;
+  margin-right: 1rem;
+}
+
+div.logo{
+  font-size: var(--logo-font-size);
+  display: flex;
+  direction: row;
+  align-items: center;
+  margin-left: 1rem;
+  margin-right: auto;
+}
+
+div.logo h1.second {
+  margin-left: calc(var(--logo-font-size)/3 * -1);
+}
+
+div.logo:hover {
+  cursor: pointer;
+}
+
+/* Hide hamburger menu and button in bigger screen sizes */
+header button#menuBtn {
+  display: none;
+}
+
+header nav.menu {
+  display: none;
+}
+
+
+/* media query for smaller screen sizes */
+@media (max-width: 600px) {
+
+  /* Show hamburger menu button in smaller screens and hide nav in navbar*/
+  header button#menuBtn {
+    display: block;
+    margin-right: 1rem;
+    background-color: var(--main-bg-color);
+  }
+
+  header button#menuBtn:hover {
+    cursor: pointer;
+  }
+
+  /* Styling hamburger menu button container */
+  header button#menuBtn svg{
+    background-color: none;
+    height: calc(var(--logo-font-size)*1.25);
+    width: auto;
+  }
+
+  header button#menuBtn svg path{
+    stroke-width: calc(var(--logo-font-size)*0.07);
+    stroke: var(--main-font-color);
+  }
+
+  header div.navbar nav {
+    display: none;
+  }
+
+  /* Allow hamburger menu to be seen only when button is clicked (data-enable === "true") */
+  header nav.menu[data-enabled="false"] {
+    display: none;
+  }
+
+  header nav.menu[data-enabled="true"] {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    font-size: var(--nav-hamburger-menu-font-size);
+    font-weight: var(--extra-bold-weight);
+  }
+
+  header nav.menu a {
+    text-align: center;
+    padding: 1.15rem 0;
+    border-bottom: 0.15rem solid var(--main-accent-color);
+  }
+
+}
