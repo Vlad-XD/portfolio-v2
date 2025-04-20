@@ -49,3 +49,16 @@ h1, h2, h3, h4, h5, h6 {
   text-wrap: balance;
 }
 
+/* Remove defualt link styles */
+a:link, 
+a:visited,
+a:hover,
+a:active  {
+  text-decoration: none;
+}
+
+a:link, 
+a:visited,
+a:active {
+  color: inherit;
+}

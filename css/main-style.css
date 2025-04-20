@@ -1,0 +1,123 @@
+:root {
+  --title-font-size: 10rem;
+  --mobile-title-font-size: 3.4rem;
+  --nav-font-size: 2.25rem;
+}
+body {
+  display: grid;
+  grid-template-columns: 4fr 1fr;
+  align-items: center;
+}
+
+div.title-container {
+  /* align-self: start; */
+  margin-top: 2rem;
+  margin-left: 2rem;
+}
+
+div.title-container h1 {
+  text-transform: uppercase;
+  /* font-size: var(--title-font-size); */
+  font-size: 12vw;
+  font-weight: var(--extra-bold-weight);
+}
+
+div.nav-container {
+  display: flex;
+  flex-direction: column;
+  margin-right: 2rem;
+}
+
+div.nav-container nav {
+  display: flex;
+  flex-direction: column;
+  margin-right: 2rem;
+  margin-left: 2rem;
+  color: var(--main-accent-color);
+  gap: 1rem;
+}
+
+nav a {
+  text-align: center;
+  line-height: 1.2;
+  font-size: var(--nav-font-size);
+  font-weight: var(--extra-bold-weight);
+  border: 0.15rem solid var(--main-accent-color);
+  width: calc(var(--nav-font-size)*6);
+}
+
+nav a:hover {
+  color: var(--main-font-color);
+  border: 0.15rem solid var(--main-font-color);
+  transition: color 0.4s ease-in-out;
+  transition: border 0.4s ease-in-out;
+}
+
+div.mobile-title-container {
+  display: none;
+}
+
+/* media query for smaller screen sizes */
+@media (max-width: 600px) {
+
+  body {
+    display: grid;
+    grid-template-columns: 1fr 20%;
+    align-items: center;
+  }
+
+  div.title-container {
+    display: none;
+  }
+
+  div.nav-container {
+    align-self: start;
+    margin-top: 2rem;
+    margin-left: 1rem;
+  }
+
+  div.nav-container nav{
+    gap: 0.4rem;
+  }
+
+  nav a {
+    text-align: start;
+    line-height: 1.1;
+    border: 0.15rem solid var(--main-accent-color);
+    padding: 0 0.5rem;
+    width: calc(var(--nav-font-size)*5);
+  }
+
+  div.mobile-title-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+    margin-right: 0.25rem;
+  }
+
+  div.mobile-title-container h1 {
+    writing-mode: vertical-rl;
+    transform: scale(-1,-1);
+    text-transform: uppercase;
+    font-size: var(--mobile-title-font-size);
+    font-weight: var(--extra-bold-weight);
+    margin-bottom: 2rem;
+  }
+
+}
+
+/* media query for devices without hovering capabilites */
+@media all and (hover: none) {
+
+/* no hovering in mobile device, so button color/border will be main instead of accent */
+  div.nav-container nav {
+    color: var(--main-font-color);
+  }
+
+  nav a {
+    border: 0.15rem solid var(--main-font-color);
+  }
+
+}
