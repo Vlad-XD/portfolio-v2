@@ -1,15 +1,142 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="./css/normalize.css">
-  <link rel="stylesheet" href="./css/reset.css">
-  <link rel="stylesheet" href="./css/common-styles.css">
-  <link rel="stylesheet" href="./css/about-style.css">
-  <title>About</title>
-</head>
-<body>
-  
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./assets/fonts/Inter/inter.css" />
+    <link rel="stylesheet" href="./css/normalize.css" />
+    <link rel="stylesheet" href="./css/reset.css" />
+    <link rel="stylesheet" href="./css/common-styles.css" />
+    <link rel="stylesheet" href="./css/about-style.css" />
+    <script src="./scripts/navbar.js" defer></script>
+    <title>About</title>
+  </head>
+  <body>
+    <header>
+      <div class="navbar">
+        <div class="logo">
+          <h1 class="first">V</h1>
+          <h1 class="second">A</h1>
+        </div>
+        <nav>
+          <a href="./about.html" class="about">about</a>
+          <a href="./portfolio.html" class="portfolio">portfolio</a>
+          <a href="./extras.html" class="extras">extras</a>
+        </nav>
+        <button id="menuBtn" type="button">
+          <svg
+            class="svg-icon"
+            width="24"
+            height="24"
+            fill="none"
+            viewBox="0 0 24 24"
+          >
+            <path
+              class="line-one"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              d="M4.75 5.75H19.25"
+            ></path>
+            <path
+              class="line-two"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              d="M4.75 18.25H19.25"
+            ></path>
+            <path
+              class="line-three"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              d="M4.75 12H19.25"
+            ></path>
+          </svg>
+        </button>
+      </div>
+      <nav class="menu" data-enabled="false">
+        <a href="./about.html" class="about">about</a>
+        <a href="./portfolio.html" class="portfolio">portfolio</a>
+        <a href="./extras.html" class="extras">extras</a>
+      </nav>
+    </header>
+
+    <div id="content">
+      <div class="picture-block-one">
+        <img src="./assets/img/about-picture.jpg" alt="">
+        <p class="image-quote">"I have no special talents. I am only passionately
+          curious"</p>
+          <p class="image-quote author"> - Albert Einstein</p>
+      </div>
+
+      <div class="main-block">
+        <div class="about-block">
+          <h1 class="block-heading">about me:</h1>
+          <div class="content-container">
+            <p class="about-content">
+              Born in Dominican Republic, I moved to fabulous Las Vegas, NV when I
+              was eight years old. I had an interest in programming during my
+              teen years but pursued an education in mechanical engineering after
+              high school, graduating in 2022 with a B.S. in Mechanical Engineering
+              from the University of Nevada, Las Vegas. While working in the MEP
+              industry after graduating, I took up programming as a hobby once more
+              which ultimately led to me rediscovering and pursuing my passion for
+              computer science. I returned to my alma mater once more, where I am currently
+              pursuing a B.A. in Computer Science. On my free time, I studied and
+              developed an interest for web development, enjoying the opportunity
+              it provides for creativity and self-expression while appreciating the
+              problem-solving and technical depth involved. My goal is to become
+              a software engineer, specializing in full stack web development.
+            </p>
+          </div>
+        </div>
+        <div class="technical-skills-block">
+          <h1 class="block-heading">technical skills:</h1>
+          <div class="content-container">
+            <ul class="technical-skills-list">
+              <li>Languages: JavaScript, HTML, CSS, C++</li>
+              <li>Developer Tools: Visual Studio Code, Linux, Git, Node.js</li>
+            </ul>
+          </div>
+        </div>
+        <!--
+        <div class="experience-block">
+          <h1 class="block-heading">experience:</h1>
+          <div class="content-container">
+            <ul class="experience-list">
+              <li>Jan. 2023 to Present: Revolution Engineering</li>
+              <li>Summer 2024: Amazon - Area Manager Intern</li>
+              <li>Aug. 2022 to Dec. 2022: Revolution Engineering - Intern</li>
+            </ul>
+          </div>
+        </div>
+         -->
+        <div class="resume-block">
+          <h1 class="block-heading">resume:</h1>
+          <div class="content-container">
+            <a class="resume-button" href="./assets/other/test.txt" download="AcevedoVladimir_Resume">view resume</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="picture-block-two">
+        <img src="./assets/img/zion-picture.jpg" alt="Vlad reflectively staring at a landscape">
+        <p class="image-quote">"You won't find reasonable men on tops of tall mountains."</p>
+        <p class="image-quote author">- Hunter S.Thompson</p>
+      </div>
+
+      <div class="fun-fact-block">
+        <h3 class="block-heading">fun facts about me:</h3>
+        <ul class="fun-fact-list">
+          <li>I have a weakness for desserts</li>
+          <li>I enjoy reading and playing Balatro on my free time</li>
+          <li>I am a fan of anime</li>
+        </ul>
+      </div>
+    </div>
+  </body>
 </html>
