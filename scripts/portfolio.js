@@ -1,0 +1,263 @@
+// variable initialization
+const mobileScreenMediaQuery = "(max-width: 600px)";
+
+// import portfolio data
+import {projectList} from "./portfolioData.js";
+
+// create media query list for screen size query
+const screenQuery = window.matchMedia(mobileScreenMediaQuery);
+
+// add event listener for screen query change
+screenQuery.addEventListener("change", () => {
+  // remove mobile display screen
+  projectMobileDisplay.remove();
+
+  // deactivate current selection when changing to mobile layout
+  if (screenQuery.matches){
+    projectTracker.deactivateCurrent();
+  } else{
+     // provide default selection (first project element) if no current selection
+    if(projectTracker.empty()){
+      document.querySelector("div.project").click();
+    }
+  }
+
+})
+
+// find project sidebar container element
+const projectSidebar = document.querySelector("div.sidebar-container");
+
+// create project display object holding all elements of project container element using IIFE
+const projectDisplay = (function() {
+  const container = document.querySelector("div.project-container");
+  const image = document.querySelector("div.project-container img");
+  const overlay = document.querySelector("div.project-container div.image-overlay");
+  const title = document.querySelector("div.project-container h1.title");
+  const date = document.querySelector("div.project-container p.date");
+  const description = document.querySelector("div.project-container p.description");
+ 
+  // when display image is clicked, go to corresponding project
+  image.addEventListener("click", () => {
+    projectTracker.gotoCurrent();
+  })
+
+  // prevent overlay from stopping user from going to project link
+  overlay.addEventListener("click", () => {
+    projectTracker.gotoCurrent();
+  })
+
+  // updateInfo: updates info of display element
+  // Parameters: object project
+  // Return: N/A
+  const updateInfo = (project) => {
+    image.setAttribute("src", project.image)
+    title.textContent = project.name;
+    date.textContent = project.lastUpdated;
+    description.textContent = project.description;
+  }
+
+  return {updateInfo};
+
+})();
+
+// create project display object for mobile layout
+const projectMobileDisplay = (function() {
+  const container = document.createElement("div");
+  container.classList.add("mobile-project-container");
+
+  const image = document.createElement("img");
+  // when display image is clicked, go to corresponding project
+  image.addEventListener("click", () => {
+    projectTracker.gotoCurrent();
+  })
+  container.appendChild(image);
+
+  const overlay = document.createElement("div");
+  overlay.classList.add("image-overlay");
+  // prevent overlay from stopping user from going to project link
+  overlay.addEventListener("click", () => {
+    projectTracker.gotoCurrent();
+  })
+
+  const overlayText = document.createElement("p");
+  overlayText.textContent = "click to visit project";
+  overlayText.classList.add("overlay-text");
+  overlay.appendChild(overlayText);
+  container.appendChild(overlay);
+
+  const title = document.createElement("h1");
+  title.classList.add("title");
+  container.appendChild(title);
+
+  const dateContainer = document.createElement("div");
+  dateContainer.classList.add("date-container");
+
+  const datePrecursor = document.createElement("p");
+  datePrecursor.textContent = "Last updated:";
+
+  const date = document.createElement("p");
+  date.classList.add("date");
+
+  dateContainer.appendChild(datePrecursor);
+  dateContainer.appendChild(date);
+  container.appendChild(dateContainer);
+
+  const description = document.createElement("p");
+  description.classList.add("description");
+  container.appendChild(description);
+
+  // updateInfo: updates info of display element
+  // Parameters: object project
+  // Return: N/A
+  const updateInfo = (project) => {
+    image.setAttribute("src", project.image)
+    title.textContent = project.name;
+    date.textContent = project.lastUpdated;
+    description.textContent = project.description;
+  }
+
+  // appendTo: appends mobile display element to a passed element
+  // Parameters: element parentElement
+  // Return: N/A
+  const appendTo = (parentElement) => {
+    container.remove(); //remove display from any other previous elements
+    parentElement.appendChild(container);
+    
+  }
+
+  // remove: removes mobile display element from DOM
+  // Parameters: N/A
+  // Return: N/A
+  const remove = () => {
+    container.remove();
+  }
+
+  // matches: return true if info for mobile display matches that of project
+  // Parameters: object project
+  // Return: Boolean
+  const matches = (project) => {
+    if (project.name === title.textContent &&
+        project.lastUpdated === date.textContent &&
+        project.description === description.textContent &&
+        project.image === image.getAttribute("src"))
+     {
+      return true;
+    } 
+
+    return false;
+  }
+
+  // exists: return true if display element is in the DOM
+  // Parameters: N/A
+  // Return: Boolean
+  const exists = () => {
+    return (document.querySelector("div.mobile-project-container") ? true : false);
+  }
+
+  return {updateInfo, appendTo, remove, matches, exists};
+
+})();
+
+
+// create object to keep track of which project element is active
+const projectTracker = (function() {
+  // initialize currentElement var to a basic element
+  const basicElement = document.createElement("div");
+  let currentElement = basicElement;
+
+  function activate(projectElement) {
+    projectElement.setAttribute("data-active", "true");
+  }
+
+  function deactivate(projectElement) {
+    projectElement.setAttribute("data-active", "false");
+    currentElement = basicElement;
+  }
+
+  const update = (projectElement) => {
+    deactivate(currentElement);
+    currentElement = projectElement;
+    activate(currentElement);
+  }
+
+  //helper function for display elements, opens a new tab for current project
+  const gotoCurrent = () => {
+    window.open(currentElement.getAttribute("data-url"));
+  }
+
+  const deactivateCurrent = () => {
+    deactivate(currentElement);
+  }
+
+  const empty = () => {
+    return (currentElement === basicElement ? true : false);
+  }
+
+  return {update, deactivate, gotoCurrent, deactivateCurrent, empty};
+})()
+
+// createProjectElement: creates a project element to place in sidebar
+// Parameters: object project
+// Return: Element
+function createProjectElement(project) {
+  const projectElement = document.createElement("div");
+  projectElement.classList.add("project");
+  projectElement.textContent = project.name;
+  projectElement.setAttribute("data-project", project.name);
+  projectElement.setAttribute("data-active", "false"); //utilized for styling reasons
+  projectElement.setAttribute("data-url", project.link); //utilized to keep track of corresponding link
+
+  // update display element when clicked
+  projectElement.addEventListener("click", () => {
+    // test for media query and update as appropriate
+    if (screenQuery.matches) {
+      // for mobile layout
+
+      // check if display was already being shown
+      if (projectMobileDisplay.exists() && 
+          projectMobileDisplay.matches(project)) {
+        // if display was being shown, hide it
+        projectMobileDisplay.remove();  
+        projectTracker.deactivate(projectElement);
+      } else {
+        // otherwise, show display
+        projectMobileDisplay.appendTo(projectElement);
+        projectMobileDisplay.updateInfo(project);
+        // we updated desktop display in case a media screen query occurs: we want to show currently active project
+        projectDisplay.updateInfo(project); 
+        projectTracker.update(projectElement);
+      }
+    } else {
+      // for desktop layout
+      projectDisplay.updateInfo(project);
+      projectTracker.update(projectElement);
+    }
+  })
+
+  return projectElement;
+}
+
+// createProjectElements: creates project elements out of a project list and places in sidebar
+// Parameters: [object] projectList
+// Return: N/A
+function createProjectElements(projectList) {
+  for (const project of projectList) {
+    projectSidebar.appendChild(createProjectElement(project));
+  }
+
+}
+
+// portfolio main code
+
+// populate element sidebar
+createProjectElements(projectList);
+
+// show first project on page load
+document.querySelector("div.project").click(); // click is important for properly activating project logic
+
+//check if mobile layour, click again to hide
+if (screenQuery.matches) {
+  document.querySelector("div.project").click(); 
+}
+
+

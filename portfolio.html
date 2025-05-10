@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="./css/common-styles.css">
   <link rel="stylesheet" href="./css/portfolio-style.css">
   <script src="./scripts/navbar.js" defer></script>
+  <script type="module" src="./dist/portfolio.js" defer></script>
   <title>Portfolio</title>
 </head>
 <body>
@@ -66,7 +67,23 @@
   </header>
 
   <div id="content">
+    <div class="sidebar">
+      <h1 class="sidebar-title">Projects</h1>
+      <div class="sidebar-container"></div>
+    </div>
 
+    <div class="project-container">
+      <img src="./assets/test-image.jpg" alt="preview of website" class="preview">
+      <div class="image-overlay">
+        <p class="overlay-text">click to visit project</p>
+      </div>
+      <h1 class="title">Title of Project</h1>
+      <div class="date-container">
+        <p>Last updated:</p>
+        <p class="date">2023-01-20</p>
+      </div>
+      <p class="description">This is a basic description of the project.</p>
+    </div>
   </div>
 
 </body>

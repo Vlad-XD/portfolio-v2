@@ -1,0 +1,224 @@
+:root {
+  --project-font-size: 1.5rem;
+  --project-bg-color: var(--main-bg-color);
+  --project-font-color: var(--main-font-color);
+  --project-accent-color:  var(--main-accent-color);
+  /* --project-font-color: #0B60B0; */
+  --display-bg-color: var(--main-bg-color);
+  --display-font-color: var(--main-font-color);
+  --overlay-bg-color: rgba(146, 146, 146, 0.575);
+  --overlay-font-color: var(--display-font-color);
+}
+
+div#content {
+  display: grid;
+  grid-template-columns: 1fr 5fr;
+}
+
+div.sidebar {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr;
+  padding: 2rem;
+}
+
+h1.sidebar-title {
+  margin-bottom: 1rem;
+  padding-bottom: 0.2rem;
+  border-bottom: 0.2rem solid var(--main-font-color);
+}
+
+div.sidebar-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  align-content: start;
+}
+
+div.sidebar-container div.project {
+  color: var(--project-accent-color);
+  font-size: var(--project-font-size);
+  background-color: var(--project-bg-color);
+  font-weight: var(--extra-bold-weight);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: fit-content;
+  width: auto;
+  padding: 1rem 0.25rem;
+  border: 0.15rem solid var(--project-accent-color);
+  white-space: nowrap;
+}
+
+
+
+div.sidebar-container div.project[data-active = "true"] {
+  background-color: var(--project-font-color);
+  color: var(--project-bg-color);
+}
+
+div.sidebar-container div.project:hover {
+  cursor: pointer;
+}
+
+div.sidebar-container div.project[data-active = "false"]:hover {
+  cursor: pointer;
+  color: var(--project-font-color);
+  border-color: var(--project-font-color);
+  transition: color 0.2s ease-in-out;
+  transition: border-color 0.2s ease-in-out;
+}
+
+div.project-container,
+div.mobile-project-container {
+  display: grid;
+  justify-content: center;
+}
+
+div.mobile-project-container {
+  grid-template-columns: 1fr;
+}
+
+div.project-container {
+  margin-top: 2rem;
+  margin-right: 2rem;
+  grid-template-columns: minmax(auto, 40rem);
+}
+
+div.project-container img {
+  /* max-height: 40rem; */
+}
+
+div.project-container img,
+div.mobile-project-container img,
+div.image-overlay {
+  margin-bottom: 1rem;
+  border: 0.2rem solid var(--display-font-color);
+  grid-row: 1 / 2;
+  grid-column: 1 / 2;
+  max-width: 100%;
+}
+
+div.project-container img:hover,
+div.mobile-project-container img:hover {
+  cursor: pointer;
+}
+
+div.image-overlay {
+  display: none;
+}
+
+div.project-container img:hover + div.image-overlay,
+div.mobile-project-container img:hover + div.image-overlay,
+/* This is necessary in order to prevent funky behavior when hovering over image */
+div.image-overlay:hover {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--extra-bold-weight);
+  color: var(--overlay-font-color);
+  background-color: var(--overlay-bg-color);
+  /* Because we went from display: none to display: flex, we cannot use transition */
+}
+
+p.overlay-text {
+  font-size: 1.5rem;
+}
+
+h1.title {
+  font-size: 3rem;
+  white-space: nowrap;
+}
+
+div.date-container,
+p.description {
+  font-size: 1.5rem;
+}
+
+p.description {
+  line-height: 1.1;
+}
+
+div.date-container {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  white-space: nowrap;
+}
+
+div.date-container > * {
+  white-space: inherit;
+}
+
+
+/* media query for smaller screen sizes */
+@media (max-width: 600px) {
+  
+  /* hide project container element utilized in bigger screens */
+  div.project-container {
+    display: none;
+  }
+
+  /* Adjust grid layout */
+  div#content {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  div.sidebar {
+    justify-items: center;
+    width: 100%;
+  }
+
+  h1.sidebar-title {
+    text-align: center;
+    width: 100%;
+  }
+
+  div.sidebar-container {
+    width: 100%;
+    justify-items: center;
+  }
+
+  div.sidebar-container div.project {
+    width: 100%;
+  }
+
+  div.project div.mobile-project-container {
+    background-color: var(--display-bg-color);
+    color: var(--display-font-color);
+    width: 80%;
+    font-weight: 400;
+    padding: 0.5rem 0.5rem;
+    /* margin: 1rem 1rem; */
+  }
+ 
+  div.project div.mobile-project-container:hover {
+    cursor: default;
+  }
+
+  /* div.project div.mobile-project-container img{
+
+  } */
+
+  h1.title {
+    font-size: 1.75rem;
+    white-space: normal;
+  }
+  
+  div.date-container,
+  p.description {
+    font-size: 1rem;
+  }
+}
+
+/* media query for devices without hovering capabilites */
+@media all and (hover: none) {
+  div.sidebar-container div.project {
+    color: var(--project-font-color);
+    border-color: var(--project-font-color);
+  }
+}
