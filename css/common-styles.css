@@ -8,6 +8,12 @@
   --extra-bold-weight: 800;
 }
 
+:root.dark-mode {
+  --main-bg-color: black;
+  --main-font-color: white;
+  --main-accent-color: rgba(255, 255, 255, 0.25);
+}
+
 html {
   height: 100%;
   background-color: var(--main-bg-color);

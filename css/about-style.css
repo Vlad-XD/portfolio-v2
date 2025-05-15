@@ -2,8 +2,15 @@
   --about-font-size: 1.5rem;
   --about-heading-font-size: 3rem;
   --fun-fact-bg-color: rgb(252, 169, 169);
-  --fun-fact-accent-color: red;
+  --fun-fact-accent-color: #C5172E;
   --resume-button-bg-color: rgb(132, 139, 241);
+  --resume-button-font-color: white;
+}
+
+:root.dark-mode {
+  --fun-fact-bg-color: #C5172E;
+  --fun-fact-accent-color: rgb(252, 169, 169);
+  --resume-button-bg-color: #344CB7;
   --resume-button-font-color: white;
 }
 

@@ -6,7 +6,7 @@ import {projectList} from "./portfolioData.js";
 for (const project of projectList){
   // update title ro remove spaces
   const fixedName = project.name.replace(" ", "");
-  const filename = `./assets/img/${fixedName}.png`;
+  const filename = `./dist/assets/img/${fixedName}.png`;
   await captureWebsite.file(project.link, filename);
 }
 

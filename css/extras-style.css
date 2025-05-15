@@ -1,0 +1,180 @@
+:root {
+  --label-font-size: 2rem;
+  --flavor-text-font-size: 1.5rem;
+  --mobile-label-font-size: 2rem;
+  --mobile-flavor-text-font-size: 1.5rem;
+  --extra-bg-color: var(--main-bg-color);
+  --extra-font-color: var(--main-font-color);
+  --extra-accent-color:  var(--main-accent-color);
+  /* --label-bg-color: #F79B72;
+  --label-font-color: white; */
+  --label-bg-color: var(--main-accent-color);
+  --label-font-color: var(--main-font-color);
+  --icon-width: 5rem;
+  --icon-hover-width: calc(var(--icon-width)*1.2);
+  --icon-grid-width: calc(var(--icon-width)*1.4);
+  --mobile-icon-width: 10rem;
+  --mobile-icon-hover-width: calc(var(--mobile-icon-width)*1.4);
+}
+
+/* :root.dark-mode {
+
+} */
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+div#content {
+ flex-grow: 1;
+ position: relative;
+ display: grid;
+ grid-template-columns: repeat(auto-fill, minmax(var(--icon-grid-width), 1fr));
+ grid-auto-rows: var(--icon-grid-width); /* using an explicit width prevents rows moving when icons grew while hovered or active */
+ width: 100%;
+ height: 100%;
+ padding: 2rem;
+}
+
+svg.extra {
+  width: var(--icon-width);
+  height: auto;
+  transition: width 0.1s ease-in-out;
+}
+
+svg.extra[data-active = "false"] {
+  filter: grayscale(80%);
+}
+
+svg.extra[data-active = "true"] {
+  width: var(--icon-hover-width);
+}
+
+svg.extra:hover {
+  cursor: pointer;
+  width: var(--icon-hover-width);
+}
+
+div.preview[data-hidden = "false"] {
+  display: block;
+  position: absolute;
+  width: 50%;
+  bottom: 2rem;
+  left: 25%;
+}
+
+div.preview[data-hidden = "true"] {
+  display: none;
+}
+
+div.preview h1.label {
+  background-color: var(--label-bg-color);
+  color: var(--label-font-color);
+  font-size: var(--label-font-size);
+  white-space: nowrap;
+  border: 0.2rem solid var(--label-font-color);
+}
+
+div.preview p.flavor-text {
+  font-size: var(--flavor-text-font-size);
+  border: 0.2rem solid var(--label-font-color);
+  border-top: 0;
+}
+
+div.preview h1.label,
+div.preview p.flavor-text {
+  padding: 0.25rem 1rem;
+}
+
+/* media query for smaller screen sizes */
+@media (max-width: 600px) {
+
+  div#content {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-auto-rows: max-content;
+    justify-content: center;
+    justify-items: center;
+    gap: 2rem;
+   }
+
+  div.mobile-extra-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-content: center;
+    min-width: 12rem;
+    width: 70%;
+  }
+
+  div.mobile-extra-container svg.extra {
+    margin-bottom: 0.5rem;
+    justify-self: center;
+    width: var(--mobile-icon-width);
+    height: auto;
+  }
+
+  div.mobile-extra-container svg.extra[data-active = "true"] {
+    width: var(--mobile-icon-hover-width);
+  }
+  
+  div.mobile-extra-container svg.extra:hover {
+    width: var(--mobile-icon-hover-width);
+  }
+  
+  div.mobile-extra-container h1{
+    white-space: nowrap;
+    font-size: var(--mobile-label-font-size);
+  }
+
+  div.mobile-extra-container div.mobile-flavor-text {
+    font-size: var(--mobile-flavor-text-font-size);
+  }
+
+  div.mobile-label-btn {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0.5rem 1rem;
+    background-color: var(--label-bg-color);
+    max-height: min-content;
+    border: 0.2rem solid var(--label-font-color);
+  }
+
+  div.mobile-label-btn:hover {
+    cursor: pointer;
+  }
+
+  div.mobile-label-btn div.label-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    color: var(--label-font-color);
+  }
+
+  div.mobile-label-btn svg {
+    margin-left: auto;
+    stroke-width: 3;
+    width: 2.25rem;
+    height: auto;
+  }
+
+  div.mobile-label-btn svg[data-active="true"] {
+    transform: rotate(180deg);
+  }
+
+  div.mobile-flavor-text {
+    border: 0.2rem solid var(--label-font-color);
+    border-top: 0;
+    padding: 0.5rem 1rem;
+  }
+
+  div.mobile-flavor-text[data-active="true"] {
+    display: block;
+  }
+
+  div.mobile-flavor-text[data-active="false"] {
+    display: none;
+  }
+
+}

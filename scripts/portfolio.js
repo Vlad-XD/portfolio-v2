@@ -1,8 +1,18 @@
+// import css for webpack
+import "../assets/fonts/Inter/inter.css";
+import "../css/normalize.css";
+import "../css/reset.css";
+import "../css/common-styles.css";
+import "../css/portfolio-style.css";
+
 // variable initialization
 const mobileScreenMediaQuery = "(max-width: 600px)";
 
 // import portfolio data
 import {projectList} from "./portfolioData.js";
+
+// import extras function
+import {activateExtrasFromLocal} from "./extrasData.js";
 
 // create media query list for screen size query
 const screenQuery = window.matchMedia(mobileScreenMediaQuery);
@@ -260,4 +270,5 @@ if (screenQuery.matches) {
   document.querySelector("div.project").click(); 
 }
 
-
+// activate any extras that are stored in localStorage
+activateExtrasFromLocal();

@@ -8,7 +8,7 @@ Goals:
   - [X] Complete Main page
   - [X] Complete About page
   - [X] Complete Portfolio page
-  - [ ] Complete Extras page
+  - [X] Complete Extras page
 - [ ] Have multiple projects to showcase in my porfolio.
 - [ ] Have some fun extras available in my website.
 - [ ] Integrate webpack into project to organize distribution.

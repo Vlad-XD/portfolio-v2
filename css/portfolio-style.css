@@ -10,6 +10,10 @@
   --overlay-font-color: var(--display-font-color);
 }
 
+/* :root.dark-mode {
+
+} */
+
 div#content {
   display: grid;
   grid-template-columns: 1fr 5fr;
