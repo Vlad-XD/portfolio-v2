@@ -1,5 +1,7 @@
 :root {
   --project-font-size: 1.5rem;
+  --title-font-size: clamp(2.25rem, 5vw, 3rem);
+  --description-font-size: var(--project-font-size);
   --project-bg-color: var(--main-bg-color);
   --project-font-color: var(--main-font-color);
   --project-accent-color:  var(--main-accent-color);
@@ -8,6 +10,8 @@
   --display-font-color: var(--main-font-color);
   --overlay-bg-color: rgba(146, 146, 146, 0.575);
   --overlay-font-color: var(--display-font-color);
+  --screenshot-img-width: 2560;
+  --screenshot-img-height: 1600;
 }
 
 /* :root.dark-mode {
@@ -60,6 +64,7 @@ div.sidebar-container div.project {
 div.sidebar-container div.project[data-active = "true"] {
   background-color: var(--project-font-color);
   color: var(--project-bg-color);
+  border-color: var(--project-font-color);
 }
 
 div.sidebar-container div.project:hover {
@@ -87,7 +92,7 @@ div.mobile-project-container {
 div.project-container {
   margin-top: 2rem;
   margin-right: 2rem;
-  grid-template-columns: minmax(auto, 40rem);
+  grid-template-columns: minmax(25rem, 40rem);
 }
 
 div.project-container img {
@@ -129,17 +134,17 @@ div.image-overlay:hover {
 }
 
 p.overlay-text {
-  font-size: 1.5rem;
+  font-size: var(--description-font-size);
 }
 
 h1.title {
-  font-size: 3rem;
+  font-size: var(--title-font-size);
   white-space: nowrap;
 }
 
 div.date-container,
 p.description {
-  font-size: 1.5rem;
+  font-size: var(--description-font-size);
 }
 
 p.description {
@@ -194,7 +199,7 @@ div.date-container > * {
   div.project div.mobile-project-container {
     background-color: var(--display-bg-color);
     color: var(--display-font-color);
-    width: 80%;
+    width: 90%;
     font-weight: 400;
     padding: 0.5rem 0.5rem;
     /* margin: 1rem 1rem; */
@@ -203,10 +208,19 @@ div.date-container > * {
   div.project div.mobile-project-container:hover {
     cursor: default;
   }
+  
 
-  /* div.project div.mobile-project-container img{
-
-  } */
+  div.project div.mobile-project-container img,
+  div.project div.mobile-project-container div.image-overlay
+  {
+    /* Making sure that the appropriate space of the image container appears in layout even while image is loading */
+    min-width: 100%;
+    aspect-ratio: var(--screenshot-img-width) / var(--screenshot-img-height);
+  }
+   
+  p.overlay-text {
+    font-size: 5vw;
+  }
 
   h1.title {
     font-size: 1.75rem;
@@ -216,6 +230,10 @@ div.date-container > * {
   div.date-container,
   p.description {
     font-size: 1rem;
+  }
+
+  p.description {
+    white-space: wrap;
   }
 }
 

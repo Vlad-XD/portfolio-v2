@@ -19,8 +19,8 @@ div#content {
   grid-template-columns: 1fr 2fr 1fr;
   grid-template-areas:
   'pic-one main .'
-  '.       main .'
-  'pic-two main fun-fact';
+  '.       main fun-fact'
+  'pic-two main .';
   font-size: var(--about-font-size);
   padding: 2rem 2rem 10rem;
   gap: 5rem;
@@ -57,9 +57,8 @@ p.image-quote {
 
 div.main-block {
   grid-area: main;
-  display: grid;
-  grid-template-columns: 1fr;
-  justify-content: center;
+  display: flex;
+  flex-direction: column;
   gap: 2rem;
 }
 
@@ -106,7 +105,8 @@ div.picture-block-two {
 div.fun-fact-block {
   grid-area: fun-fact;
   position: relative;
-  max-height: fit-content;
+  height: fit-content;
+  max-width: 20rem;
   padding: 1rem;
   background-color: var(--fun-fact-bg-color);
   border-radius: 1rem;
@@ -156,6 +156,6 @@ div.fun-fact-block ul {
   }
 
   div.fun-fact-block {
-    max-width: 25rem;
+    max-width: 20rem;
   }
 }

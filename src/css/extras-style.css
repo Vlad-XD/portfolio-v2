@@ -2,7 +2,7 @@
   --label-font-size: 2rem;
   --flavor-text-font-size: 1.5rem;
   --mobile-label-font-size: 2rem;
-  --mobile-flavor-text-font-size: 1.5rem;
+  --mobile-flavor-text-font-size: max(1.2rem, 4vw);
   --extra-bg-color: var(--main-bg-color);
   --extra-font-color: var(--main-font-color);
   --extra-accent-color:  var(--main-accent-color);
@@ -80,6 +80,7 @@ div.preview p.flavor-text {
   font-size: var(--flavor-text-font-size);
   border: 0.2rem solid var(--label-font-color);
   border-top: 0;
+  text-wrap: wrap;
 }
 
 div.preview h1.label,
@@ -155,12 +156,14 @@ div.preview p.flavor-text {
   div.mobile-label-btn svg {
     margin-left: auto;
     stroke-width: 3;
-    width: 2.25rem;
+    min-width: 2.25rem;
+    max-width: 2.25rem;
     height: auto;
   }
 
   div.mobile-label-btn svg[data-active="true"] {
     transform: rotate(180deg);
+    
   }
 
   div.mobile-flavor-text {
@@ -178,3 +181,13 @@ div.preview p.flavor-text {
   }
 
 }
+
+/* media query for devices without hovering capabilites */
+@media all and (hover: none) {
+
+  /* this is to prevent icon from remaining in enlarged state when deactivate in mobile layout */
+  div.mobile-extra-container svg.extra[data-active="false"]:hover {
+    width: var(--mobile-icon-width);
+  }
+  
+  }

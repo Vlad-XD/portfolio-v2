@@ -1,17 +1,16 @@
 // webpack.config.js
 const path = require("path");
-const WebpackShellPluginNext = require('webpack-shell-plugin-next');
 const HtmlWebpackPlugin = require("html-webpack-plugin");
-const fileWatchList = ["./index.html", "./about.html", "./portfolio.html", "./extras.html"];
+const MiniCssExtractPlugin = require('mini-css-extract-plugin');
+const CopyPlugin = require("copy-webpack-plugin");
 
 module.exports = {
-  mode: "development",
   entry: { 
-    index: "./scripts/index.js",
-    about: "./scripts/about.js",
-    portfolio: "./scripts/portfolio.js",
-    extras: "./scripts/extras.js",
-    navbar: "./scripts/navbar.js",
+    index: "./src/scripts/index.js",
+    about: "./src/scripts/about.js",
+    portfolio: "./src/scripts/portfolio.js",
+    extras: "./src/scripts/extras.js",
+    navbar: "./src/scripts/navbar.js",
   },
   output: {
     filename: "[name].js",
@@ -19,43 +18,39 @@ module.exports = {
     clean: true,
   },
   devtool: "eval-source-map",
-  devServer: {
-    watchFiles: fileWatchList,
-  },
   plugins: [
-    new WebpackShellPluginNext({
-      onBuildEnd:{
-        scripts: ['node ./scripts/portfolioScreenshot.js'],
-        blocking: true,
-        parallel: false
-      }, 
-    }),
     new HtmlWebpackPlugin({
       filename: "index.html",
-      template: "./index.html",
+      template: "./src/index.html",
       chunks: ["index"],
     }),    
     new HtmlWebpackPlugin({
       filename: "about.html",
-      template: "./about.html",
+      template: "./src/about.html",
       chunks: ["about", "navbar"],
     }),
     new HtmlWebpackPlugin({
       filename: "portfolio.html",
-      template: "./portfolio.html",
+      template: "./src/portfolio.html",
       chunks: ["portfolio", "navbar"],
     }),
     new HtmlWebpackPlugin({
       filename: "extras.html",
-      template: "./extras.html",
+      template: "./src/extras.html",
       chunks: ["extras", "navbar"],
+    }),
+    new MiniCssExtractPlugin(),
+    new CopyPlugin({
+      patterns: [
+        {from: "./src/assets/favicon", to: "./assets/favicon"},
+      ]
     }),
   ],
   module: {
     rules: [
       {
         test: /\.css$/i,
-        use: ["style-loader", "css-loader"],
+        use: [MiniCssExtractPlugin.loader, "css-loader"],
       },
       {
         test: /\.html$/i,

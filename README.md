@@ -11,5 +11,5 @@ Goals:
   - [X] Complete Extras page
 - [ ] Have multiple projects to showcase in my porfolio.
 - [ ] Have some fun extras available in my website.
-- [ ] Integrate webpack into project to organize distribution.
+- [X] Integrate webpack into project to organize distribution.
 - [ ] Refine final designs of website as necessary.
