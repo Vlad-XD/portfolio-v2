@@ -173,7 +173,6 @@ function toggleExtrasSVGFromLocal(extrasList){
         // loop through extras list aand see if key has a match
         for (const extra of extrasList) {
           //if key has a match, toggle the SVG
-          console.log(extra.key);
           if (extra.key === key) {
             extra.toggleSvg();
           }

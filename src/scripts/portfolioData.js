@@ -4,10 +4,17 @@
   {name: "",
   link: "",
   description: "",
-  lastUpdated: "",}, 
+  lastUpdated: "",
+  image: "",}, 
 */
 
 const projectList = [
+  {name: "Expression Calculator",
+  link: "https://vlad-xd.github.io/Expression-Calculator/",
+  description: "Applied concepts learned in programming languages course to create a numerical expression calculator utilizing a recursive descent parser.",
+  lastUpdated: "2025-07-09",
+  image: "",}, 
+
   {name: "Tic-Tac-Toe",
   link: "https://vlad-xd.github.io/odin-tic-tac-toe/",
   description: "Website implementing a tic-tac-toe game for 2 two players. The intent of the project is to demonstrate understanding of factory functions and the module pattern in JavaScript.",
@@ -25,6 +32,12 @@ const projectList = [
   description: "Website that employs JavaScript classes  to produce a simple library app displaying owned books.",
   lastUpdated: "2025-04-04",
   image: "",}, 
+
+  {name: "Calculator",
+  link: "https://vlad-xd.github.io/odin-calculator/",
+  description: "Simple calculator tool, allowing operation of two numbers at a time. The website utilizes JavaScript to implement the logic of the calculator and update the display element.",
+  lastUpdated: "2025-05-18",
+  image: "",},
   
   ]
 

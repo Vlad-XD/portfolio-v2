@@ -15,7 +15,7 @@ const extraLabel = (function () {
 
   const label = "My Label";
   const key = "mylabel";
-  const svg = ``; 
+  let svg = ``; 
   const flavorText = "";
 
   // code containing behavior that occurs upon activation of extra
@@ -30,7 +30,7 @@ const extraLabel = (function () {
     localStorage.removeItem(key);
   }
   
-  return {label, svg, flavorText, activate, deactivate};
+  return {label, key, svg, flavorText, activate, deactivate};
 })();
 
 export {extraLabel}

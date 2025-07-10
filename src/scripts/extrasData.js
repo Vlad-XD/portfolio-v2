@@ -5,8 +5,9 @@ import {parseSync} from 'svgson';
 
 // import extras object from extra folder
 import {darkmode} from "./extras/darkmode.js"
+import {github} from "./extras/github.js"
 
-const extrasList = [darkmode, ];
+const extrasList = [darkmode, github,];
 
 // TODO: DELETE
 // loop to add a couple more extras elements just to test layout
@@ -74,7 +75,7 @@ function svgObjToElement(svgObj) {
 // Parameters: Object svgString
 // Return: Element
 function svgStringToElement(svgString) {
-  // convert string to obj using imported functin
+  // convert string to obj using imported function
   const svgObj = parseSync(svgString);
   return svgObjToElement(svgObj);
 }

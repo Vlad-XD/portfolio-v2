@@ -15,11 +15,12 @@
   --icon-grid-width: calc(var(--icon-width)*1.4);
   --mobile-icon-width: 10rem;
   --mobile-icon-hover-width: calc(var(--mobile-icon-width)*1.4);
+  --github-extra-fill-color: black;
 }
 
-/* :root.dark-mode {
-
-} */
+:root.dark-mode {
+  --github-extra-fill-color: white;
+}
 
 body {
   display: flex;
@@ -47,11 +48,20 @@ svg.extra[data-active = "false"] {
   filter: grayscale(80%);
 }
 
+svg.extra.always-active[data-active = "false"] {
+  filter: none;
+}
+
 svg.extra[data-active = "true"] {
   width: var(--icon-hover-width);
 }
 
-svg.extra:hover {
+svg.extra.always-active[data-active = "true"] {
+  width: var(--icon-width);
+}
+
+svg.extra:hover,
+svg.extra.always-active[data-active = "true"]:hover {
   cursor: pointer;
   width: var(--icon-hover-width);
 }
@@ -118,8 +128,13 @@ div.preview p.flavor-text {
   div.mobile-extra-container svg.extra[data-active = "true"] {
     width: var(--mobile-icon-hover-width);
   }
+
+  div.mobile-extra-container svg.extra.always-active[data-active = "true"] {
+    width: var(--mobile-icon-width);
+  }
   
-  div.mobile-extra-container svg.extra:hover {
+  div.mobile-extra-container svg.extra:hover,
+  div.mobile-extra-container svg.extra.always-active[data-active = "true"]:hover {
     width: var(--mobile-icon-hover-width);
   }
   
@@ -189,5 +204,10 @@ div.preview p.flavor-text {
   div.mobile-extra-container svg.extra[data-active="false"]:hover {
     width: var(--mobile-icon-width);
   }
-  
+
+  }
+
+  /* personalized light mode/dark mode behavior for extras*/
+  svg.extra#github {
+    fill: var(--github-extra-fill-color);
   }
