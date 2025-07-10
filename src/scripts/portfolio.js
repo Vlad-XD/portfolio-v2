@@ -11,7 +11,7 @@ import {projectList as projectListFallback} from "./portfolioData.js";
 // variable initialization
 const mobileScreenMediaQuery = "(max-width: 600px)";
 let projectList = [];
-const serverURL = "https://portfolio-server-production-8ca7.up.railway.app/projectList";
+const serverURL = "portfolio-server-production-8ca7.up.railway.app";
 
 // fetch portfolio data from server
 // used XMLHttpRequest instead of fetch because I wanted the request to be synchronous
