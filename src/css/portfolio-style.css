@@ -8,15 +8,15 @@
   /* --project-font-color: #0B60B0; */
   --display-bg-color: var(--main-bg-color);
   --display-font-color: var(--main-font-color);
-  --overlay-bg-color: rgba(146, 146, 146, 0.575);
+  --overlay-bg-color: rgba(192, 192, 192, 0.800);
   --overlay-font-color: var(--display-font-color);
   --screenshot-img-width: 2560;
   --screenshot-img-height: 1600;
 }
 
-/* :root.dark-mode {
-
-} */
+:root.dark-mode {
+  --overlay-bg-color: rgba(0, 0, 0, 0.8);
+}
 
 div#content {
   display: grid;
@@ -93,6 +93,7 @@ div.project-container {
   margin-top: 2rem;
   margin-right: 2rem;
   grid-template-columns: minmax(25rem, 40rem);
+  grid-template-rows: min-content min-content min-content min-content; 
 }
 
 div.project-container img {
@@ -156,6 +157,7 @@ div.date-container {
   flex-direction: row;
   gap: 1rem;
   white-space: nowrap;
+  margin: 0.5rem 0;
 }
 
 div.date-container > * {
@@ -243,4 +245,16 @@ div.date-container > * {
     color: var(--project-font-color);
     border-color: var(--project-font-color);
   }
+}
+
+/* media query for bigger screen sizes */
+@media (min-width: 600px) {
+  /* These changes are for scrolling project behavior on bigger screens */
+  div.sidebar {
+    max-height: 80vh;
+    min-width: fit-content;
+    max-width: fit-content;
+    overflow-y: hidden;
+  }
+
 }

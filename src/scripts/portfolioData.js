@@ -9,6 +9,24 @@
 */
 
 const projectList = [
+  {name: "Battleships",
+  link: "https://vlad-xd.github.io/odin-battleship/",
+  description: "Built a Battleship-style game in JavaScript, structuring code into modules and using the Jest framework to drive development through automated tests.",
+  lastUpdated: "2025-11-14",
+  image: "",}, 
+
+  {name: "Weather App",
+  link: "https://vlad-xd.github.io/odin-weather-app/",
+  description: "Developed a single-page weather forecast application employing the Visual Crossing Weather API, demonstrating asynchronous data fetching and API integration.",
+  lastUpdated: "2025-10-15",
+  image: "",}, 
+
+  {name: "Donation Form",
+  link: "https://vlad-xd.github.io/odin-form-validation/",
+  description: "Built a single-page donation form featuring client-side validation using the Form Validation API. Configured Webpack for bundling, linting, and formatting to maintain code quality.",
+  lastUpdated: "2025-10-05",
+  image: "",}, 
+
   {name: "Expression Calculator",
   link: "https://vlad-xd.github.io/Expression-Calculator/",
   description: "Applied concepts learned in programming languages course to create a numerical expression calculator utilizing a recursive descent parser.",
