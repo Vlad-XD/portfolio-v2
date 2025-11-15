@@ -21,9 +21,11 @@
 div#content {
   display: grid;
   grid-template-columns: 1fr 5fr;
+  grid-template-rows: 80dvh;
 }
 
 div.sidebar {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr;
   grid-template-rows: auto 1fr;
@@ -41,6 +43,60 @@ div.sidebar-container {
   grid-template-columns: 1fr;
   gap: 1rem;
   align-content: start;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding-bottom: 1rem;
+  margin-bottom: -1.4rem;
+  border-bottom: 0.2rem solid var(--main-font-color);
+  max-height: min-content;
+}
+
+div.sidebar-container::-webkit-scrollbar {
+  display: none;
+}
+
+.scroll-btn {
+  position: absolute;
+  width: calc(100% - 4rem);  /* width should bbe reduced by sidebar's padding  */
+  height: 2rem;
+  left: 50%;
+  transform: translate(-50%);
+  border: none;
+  background: var(--main-font-color);
+  color: var(--main-bg-color);
+  filter: opacity(0.7);
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.scroll-up {
+  top: 4.4rem;
+}
+
+.scroll-down {
+  bottom: 0.6rem;
+}
+
+div.sidebar:hover .scroll-btn:not(.hidden-scroll) {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.scroll-btn:hover:not(.hidden-scroll) {
+  filter: opacity(1);
+}
+
+.hidden-scroll {
+ opacity: 0;
+}
+
+.hidden-scroll:hover {
+  cursor: default;
 }
 
 div.sidebar-container div.project {
@@ -96,9 +152,9 @@ div.project-container {
   grid-template-rows: min-content min-content min-content min-content; 
 }
 
-div.project-container img {
-  /* max-height: 40rem; */
-}
+/* div.project-container img {
+   max-height: 40rem; 
+} */
 
 div.project-container img,
 div.mobile-project-container img,
@@ -163,7 +219,6 @@ div.date-container {
 div.date-container > * {
   white-space: inherit;
 }
-
 
 /* media query for smaller screen sizes */
 @media (max-width: 600px) {
@@ -237,6 +292,11 @@ div.date-container > * {
   p.description {
     white-space: wrap;
   }
+
+  .scroll-btn:not(.hidden-scroll) {
+    opacity: 1;
+  }
+
 }
 
 /* media query for devices without hovering capabilites */
@@ -250,11 +310,10 @@ div.date-container > * {
 /* media query for bigger screen sizes */
 @media (min-width: 600px) {
   /* These changes are for scrolling project behavior on bigger screens */
-  div.sidebar {
-    max-height: 80vh;
+  div.sidebar,
+  div.sidebar-container {
     min-width: fit-content;
     max-width: fit-content;
-    overflow-y: hidden;
   }
 
 }

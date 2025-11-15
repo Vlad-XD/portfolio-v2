@@ -283,6 +283,92 @@ function createProjectElements(projectList) {
 
 }
 
+// activateScroll: adds functionality to project container scroll buttons
+// Parameters: element wrapper
+// Return: N/A
+function activateScroll(wrapper) {
+  // get elements from DOM
+  const content = document.querySelector(".sidebar-container");
+  const btnTop = document.querySelector(".scroll-up");
+  const btnBottom = document.querySelector(".scroll-down");
+
+  let scrollInterval = null;
+  const SCROLL_SPEED = 1.5;
+
+  function startScroll(direction) {
+    stopScroll();
+    scrollInterval = setInterval(() => {
+      content.scrollTop += direction * SCROLL_SPEED;
+      updateButtons(); 
+    }, 10);
+  }
+
+  function stopScroll() {
+    if (scrollInterval) {
+      clearInterval(scrollInterval);
+      scrollInterval = null;
+    }
+  }
+
+ function updateButtons() {
+
+    const atTop = content.scrollTop <= 0;
+    const atBottom =
+      Math.ceil(content.scrollTop + content.clientHeight) >= content.scrollHeight;
+    
+    // Toggle the hidden class 
+    if (atTop) {
+      btnTop.classList.add('hidden-scroll');
+    } else {
+      btnTop.classList.remove('hidden-scroll');
+    }
+
+    if (atBottom) {
+      btnBottom.classList.add('hidden-scroll');
+    } else {
+      btnBottom.classList.remove('hidden-scroll');
+    }
+  }
+
+  // Hover scroll
+  btnTop.addEventListener('mouseenter', (e) => { 
+    startScroll(-1*SCROLL_SPEED);
+    e.preventDefault;});
+  btnTop.addEventListener('mouseleave', (e) => {
+    stopScroll();
+    e.preventDefault});
+
+  btnBottom.addEventListener('mouseenter', (e) => {
+    startScroll(SCROLL_SPEED);
+    e.preventDefault;});
+  btnBottom.addEventListener('mouseleave', (e) => {
+    stopScroll();
+    e.preventDefault});
+
+  // Mobile press scroll
+  btnTop.addEventListener('touchstart', (e) => startScroll(-1*SCROLL_SPEED));
+  btnTop.addEventListener('touchend', stopScroll);
+
+  btnBottom.addEventListener('touchstart', (e) => startScroll(SCROLL_SPEED));
+  btnBottom.addEventListener('touchend', stopScroll);
+
+  // Click scroll (for mobile + fallback)
+  btnTop.addEventListener('click', () => {
+    content.scrollTop -= SCROLL_SPEED;
+    updateButtons();
+  });
+
+  btnBottom.addEventListener('click', () => {
+    content.scrollTop += SCROLL_SPEED;
+    updateButtons();
+  });
+
+  // Update button visibility on load + on manual scroll (if any)
+  updateButtons();
+  content.addEventListener('scroll', updateButtons);
+
+  }
+
 // portfolio main code
 
 // populate element sidebar
@@ -291,10 +377,14 @@ createProjectElements(projectList);
 // show first project on page load
 document.querySelector("div.project").click(); // click is important for properly activating project logic
 
-//check if mobile layour, click again to hide
+//check if mobile layout, click again to hide
 if (screenQuery.matches) {
   document.querySelector("div.project").click(); 
 }
+
+// add scroll  functionality
+const wrapper = document.querySelector(".sidebar");
+activateScroll(wrapper);
 
 // activate any extras that are stored in localStorage
 activateExtrasFromLocal();
