@@ -8,10 +8,36 @@
   image: "",}, 
 */
 
+const serverURL = "https://portfolio-server-production-8ca7.up.railway.app";
+
 const projectList = [
+  {name: "Job Logger",
+  link: "https://job-logger-production-aa16.up.railway.app/",
+  description: "Full-stack job application tracker built with Node.js, Express, and PostgreSQL featuring secure user authentication and private per-user data management.",
+  lastUpdated: "2026-06-21",
+  image: "",}, 
+
+  {name: "Mini Message Board",
+  link: "https://odin-mini-message-board-cztm.onrender.com/",
+  description: "Built a mini message board using Express and EJS in Node.js with a PostgreSQL-backed database, allowing users to view and submit messages rendered dynamically on the server.",
+  lastUpdated: "2026-04-24",
+  image: "",}, 
+
+  {name: "Shopping Cart",
+  link: "https://odin-shopping-cart-sigma-eight.vercel.app/",
+  description: "Developed a React mock shopping cart featuring client-side routing, API-driven product data, modular CSS styling with CSS Modules, and testing using React Testing Library.",
+  lastUpdated: "2026-03-10",
+  image: "",}, 
+
+  {name: "Resume Builder",
+  link: "https://odin-cv-application-sigma-two.vercel.app/",
+  description: "Built a single-page React application to create and print a standard resume in the browser.",
+  lastUpdated: "2025-12-06",
+  image: "",}, 
+
   {name: "Battleships",
   link: "https://vlad-xd.github.io/odin-battleship/",
-  description: "Built a Battleship-style game in JavaScript, structuring code into modules and using the Jest framework to drive development through automated tests.",
+  description: "Created a Battleship-style game in JavaScript, structuring code into modules and using the Jest framework to drive development through automated tests.",
   lastUpdated: "2025-11-14",
   image: "",}, 
 
@@ -63,8 +89,10 @@ const projectList = [
   for (const project of projectList){
     // update title ro remove spaces
     const fixedName = project.name.replace(" ", "");
-    const filename = `./assets/img/${fixedName}.png`;
+    const filename = `/assets/img/screenshots/${fixedName}.png`;
     project.image = filename;
   }
 
-export {projectList};
+/* using module.export to make this a commonJS module to avoid headaches
+in server.js when mixing  ESM and commonJS modules */ 
+module.exports = {projectList};

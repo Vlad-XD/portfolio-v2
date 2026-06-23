@@ -5,40 +5,14 @@ import "../css/reset.css";
 import "../css/common-styles.css";
 import "../css/portfolio-style.css";
 
-//import fallback portfolio data
-import {projectList as projectListFallback} from "./portfolioData.js";
-
-// variable initialization
-const mobileScreenMediaQuery = "(max-width: 600px)";
-let projectList = [];
-const serverURL = "https://portfolio-server-production-8ca7.up.railway.app/projectList";
-
-// fetch portfolio data from server
-// used XMLHttpRequest instead of fetch because I wanted the request to be synchronous
-
-// 1. Create a new XMLHttpRequest object
-let xhr = new XMLHttpRequest();
-
-// 2. Configure it: GET-request for the URL 
-xhr.open("GET", serverURL, false);
-
-// 3. Send the request over the network
-try {
-  xhr.send();
-
-// 4. This will be called after the response is received
-  if (xhr.status === 200) { // analyze HTTP status of the response
-        projectList = JSON.parse(xhr.response);
-  } else { // utilize fallback data
-    projectList = projectListFallback;
-  }
-} catch (err) {
-  projectList = projectListFallback;
-}
-
+// import portfolio data
+import {projectList} from "../../server_assets/portfolioData.js";
 
 // import extras function
 import {activateExtrasFromLocal} from "./extrasData.js";
+
+// variable initialization
+const mobileScreenMediaQuery = "(max-width: 600px)";
 
 // create media query list for screen size query
 const screenQuery = window.matchMedia(mobileScreenMediaQuery);
