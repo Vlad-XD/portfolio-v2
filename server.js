@@ -6,6 +6,13 @@ const path = require('path');
 const resumePath = "./server_assets/resume.pdf";
 const cors = require("cors");
 const cookieParser = require('cookie-parser');
+const rateLimit = require('express-rate-limit');
+
+const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 10, // 10 attempts per window
+  message: 'Too many login attempts, please try again later.',
+});
 
 app.use(express.urlencoded({ extended: false }));
 
@@ -41,7 +48,7 @@ app.get('/login', (req, res) => {
 });
 
 // Login route
-app.post('/login', (req, res) => {
+app.post('/login', loginLimiter, (req, res) => {
   const { password } = req.body;
   if (password === process.env.PASSWORD) {
     res.cookie('auth', process.env.AUTH_TOKEN, { httpOnly: true });
