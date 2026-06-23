@@ -3,15 +3,15 @@
   --about-heading-font-size: 3rem;
   --fun-fact-bg-color: rgb(252, 169, 169);
   --fun-fact-accent-color: #C5172E;
-  --resume-button-bg-color: rgb(132, 139, 241);
-  --resume-button-font-color: white;
+  --contact-button-bg-color: rgb(132, 139, 241);
+  --contact-button-font-color: white;
 }
 
 :root.dark-mode {
   --fun-fact-bg-color: #C5172E;
   --fun-fact-accent-color: rgb(252, 169, 169);
-  --resume-button-bg-color: #344CB7;
-  --resume-button-font-color: white;
+  --contact-button-bg-color: #344CB7;
+  --contact-button-font-color: white;
 }
 
 div#content {
@@ -81,14 +81,14 @@ div.technical-skills-block ul {
   padding-left: 1.5rem;
 }
 
-div.resume-block {
+div.contact-block {
   
 }
 
-div.resume-block a.resume-button {
+div.contact-block a.contact-button {
   width: calc(var(--about-font-size)*10);
-  background-color: var(--resume-button-bg-color);
-  color: var(--resume-button-font-color);
+  background-color: var(--contact-button-bg-color);
+  color: var(--contact-button-font-color);
   padding: 0.5rem;
   display: flex;
   flex-direction: column;
