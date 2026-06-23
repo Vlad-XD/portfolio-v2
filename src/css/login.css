@@ -1,0 +1,54 @@
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background-color: var(--main-bg-color);
+  color: var(--main-font-color);
+  font-family: "InterVariable", sans-serif;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+h1 {
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 2rem;
+}
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 360px;
+}
+input[type="password"] {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 1.25rem;
+  font-family: inherit;
+  border: 0.15rem solid var(--main-accent-color);
+  background: var(--main-bg-color);
+  color: var(--main-font-color);
+  outline: none;
+}
+input[type="password"]:focus {
+  border-color: var(--main-font-color);
+}
+button {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+  font-family: inherit;
+  background: var(--main-font-color);
+  color: var(--main-bg-color);
+  border: none;
+  cursor: pointer;
+}

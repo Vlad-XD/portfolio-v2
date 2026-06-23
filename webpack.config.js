@@ -11,6 +11,7 @@ module.exports = {
     portfolio: "./src/scripts/portfolio.js",
     extras: "./src/scripts/extras.js",
     navbar: "./src/scripts/navbar.js",
+    login: "./src/scripts/login.js",
   },
   output: {
     filename: "[name].js",
@@ -38,6 +39,11 @@ module.exports = {
       filename: "extras.html",
       template: "./src/extras.html",
       chunks: ["extras", "navbar"],
+    }),
+    new HtmlWebpackPlugin({
+      filename: "login.html",
+      template: "./src/login.html",
+      chunks: ["login"],
     }),
     new MiniCssExtractPlugin(),
     new CopyPlugin({

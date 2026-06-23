@@ -27,6 +27,7 @@
   },
   "dependencies": {
     "capture-website": "^4.2.0",
+    "cookie-parser": "^1.4.7",
     "copy-webpack-plugin": "^13.0.0",
     "cors": "^2.8.5",
     "express": "^5.1.0",
