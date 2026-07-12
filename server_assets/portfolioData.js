@@ -11,6 +11,13 @@
 const serverURL = "https://portfolio-server-production-8ca7.up.railway.app";
 
 const projectList = [
+
+  {name: "Job Board",
+  link: "https://job-board-frontend-public-inky.vercel.app/",
+  description: "A CS-focused job board concept where developers browse and apply to software engineering roles, and companies post listings and review applicants. Built with Express, Prisma, JWT, and two separate React frontends.",
+  lastUpdated: "2026-07-12",
+  image: "",}, 
+
   {name: "Job Logger",
   link: "https://job-logger-production-aa16.up.railway.app/",
   description: "Full-stack job application tracker built with Node.js, Express, and PostgreSQL featuring secure user authentication and private per-user data management.",
